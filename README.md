@@ -379,7 +379,7 @@ Ambient environment
 - [Free Horror Ambience 2](https://assetstore.unity.com/packages/audio/music/free-horror-ambience-2-215651) - for ambient background audio
 - [Door, Cabinets, & Lockers (Free)](https://assetstore.unity.com/packages/audio/sound-fx/foley/door-cabinets-lockers-free-257610) - for door sfx
 - [Footsteps - Essentials](https://assetstore.unity.com/packages/audio/sound-fx/foley/footsteps-essentials-189879) - for player footsteps sfx
-- ["voc_male_land_03" by pekena_larva on Freesound](https://freesound.org/people/pekena_larva/sounds/667299/) - for the player's jump sfx
+- ["voc_male_land_03" by pekena_larva on Freesound](https://freesound.org/people/pekena_larva/sounds/667299/) - for the player's jump sfx.
 - [Mixamo](https://www.mixamo.com/) - crouch walk animation for the player
 
 ## Instructions for Testing the Project

@@ -196,6 +196,12 @@ Based on project Part 1-2 Feedback, adding:
 - Make a Development Build to debug issues that only appear in the build, and profile the build rather than the editor
 - Test the build from start to finish and fix any bugs we find
 
+#### Additions
+
+- From instructor checkpoint 3-4 feedback:
+  - Have a full game loop
+  - Look into the caretaker's raycast for sight. It seems like it can see through walls, which makes it extremely difficult to get out of rooms.
+
 ## Development
 
 ### Project Checkpoint 1-2
@@ -362,6 +368,16 @@ Ambient environment
 - **KeypadFocus** is attached to the keypad. Clicking it moves the camera to a focus point in front of the keypad and frees the cursor to press its buttons, and pressing E returns to normal play. When the correct code is entered, the keypad unlocks the object it is attached to.
 - **ChestInteractable** is a chest that can be searched once unlocked. If it is still locked, it shows a popup message. Once unlocked, searching it reveals its contents.
 - **PlayerInteractor** now changes the crosshair's appearance while it is pointing at an interactable object.
+
+### Project Part 4: Finishing Touches
+
+**Juice**
+
+- TODO: ADD 'JUICE'
+
+**Game Loop**
+
+- Added a 'Main Menu' button to the lose screen
 
 - **Assets Used**
 

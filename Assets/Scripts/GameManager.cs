@@ -17,6 +17,9 @@ public class GameManager : MonoBehaviour
     public GameObject player;
     public Transform playerSpawnPoint;
 
+    [Tooltip("Exact name of the main menu scene (as it appears in the Project window, without .unity).")]
+    [SerializeField] private string mainMenuName = "MainMenu";
+
     private bool isGameOver;
     public bool IsGameOver => isGameOver;
 
@@ -56,6 +59,11 @@ public class GameManager : MonoBehaviour
         TeleportPlayer(CheckpointManager.Instance.GetRespawnPosition());
         ResetEnemy();
         ResetGameMode();
+    }
+
+    public void BackToMainMenu()
+    {
+        SceneManager.LoadScene(mainMenuName);
     }
 
     // Move the player back. A CharacterController must be disabled

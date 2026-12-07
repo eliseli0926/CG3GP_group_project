@@ -175,10 +175,11 @@ Based on project Part 1-2 Feedback, adding:
   - Sound effect for the caretaker catching the player
   - Background audio that changes to chase music while the caretaker is chasing the player
   - Hiding in cabinets/lockers, with a hiding animation (also from the Part 3 instructor feedback)
-  - Make the ramp look like stairs while still walking on an invisible ramp
-- Make closed doors block the caretaker's line of sight, so it can't see the player through a closed door
-- Add a win condition and ending: the player escapes the manor once they solve the final puzzle
-- Add more rooms, notes, and puzzles to complete the story
+  - ~~Make the ramp look like stairs while still walking on an invisible ramp~~
+- ~~Make closed doors block the caretaker's line of sight, so it can't see the player through a closed door~~
+- ~~Add a win condition and ending: the player escapes the manor once they solve the final puzzle~~
+  - Note: currently 'unwinnable', because after the final puzzle, when the player turns around, they witness the ending cutscene which ends with them being recaptured, which returns to the main menu
+- ~~Add more rooms, notes, and puzzles to complete the story~~
 - Update the main menu instructions to include all controls (crouching, inventory, keypad)
 - Playtest the full game from start to finish and adjust the caretaker's speed, view range, and hearing range so the game is tense but fair
 

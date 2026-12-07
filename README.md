@@ -378,6 +378,13 @@ Ambient environment
 **Game Loop**
 
 - Added a 'Main Menu' button to the lose screen
+- Added checkpoint 1 and 2 to Main Menu in case player wants to skip certain rooms
+- There are three rooms in total:
+  - In the first room, the key to the door lies next to the dead npc.
+  - Sneak past the caretaker in the hallway by crouching the entire time. Normal walking or letting the caretaker see you would alert it.
+  - In the second room, the code to the keypad is based on how the candles and books are placed on each shelf in the wardrobe. (hint: binary->decimal)
+  - After obtaining the special key from the locked chest, walk down the staircases into the third room located on the level below. Unlock the chest with the special key. A parchment with a riddle on it is revealed. Solve the riddle.
+  - game ends
 
 - **Assets Used**
 
@@ -425,14 +432,20 @@ Ambient environment
   - Walk into its view. It speeds up and chases you. Break line of sight behind a wall and it returns to its route.
   - When walking into its view, a reddish vignette should appear on the screen and the caretaker starts laughing. The laughing stops once it loses sight of you.
   - **Hearing:** walk up behind the caretaker (out of its view). Once you are close, it hears your footsteps, turns around, and chases you. Repeat this while holding Ctrl to crouch, and it shouldn't hear you.
+  - It also has a memory of 3 seconds, so even after you go out of his sight or start crouching after it hears you, it still walks in your direction for 3 seconds.
   - **Doors:** The caretaker stops at the closed door and only follows once the door is opened again.
 - **Testing sound:**
   - Walk and jump to hear the footstep and jump sounds. Crouch-walking should make no footstep sounds.
   - Open, close, and unlock doors, try a locked door, pick up a key, and click UI buttons to hear their sound effects.
 - **Testing the keypad and chest:**
   - In the second room, there is a keypad attached to a locked chest. The chest will have a PopupMessage if you try to interact before it is unlocked.
-  - Click on the keypad to zoom in and view its buttons. The keypad's code is 5567.
-  - Press E to leave the keypad, and click on the chest again to search. A 'special key' should appear.
+  - Click on the keypad to zoom in and view its buttons. The keypad's 4 digit code is a binary->decimal conversion based on the pattern of how candles and books are placed on each shelf in the wardrobe.
+  - Press E or esc to leave the keypad, and click on the chest again to search. A 'special key' should appear.
 - **Testing the lose screen:**
   - **Back to Checkpoint:** you respawn in the last room you were in with your keys and unlocked doors kept, and the caretaker goes back to its starting point.
   - **Restart:** the whole game resets. Keys are back in their original spots and the doors are locked again.
+- **Testing the last room:**
+  - unlock the box on the table with the special key obtained from the previous room.
+  - solve the riddle. answer: nothing
+  - turn around and the caretaker jumpscares you -> game ends.
+  - there isn't a way to beat the game in this current iteration.

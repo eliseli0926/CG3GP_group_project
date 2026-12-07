@@ -32,6 +32,16 @@ public class MainMenu : MonoBehaviour
     }
     public void StartGame()
     {
+        CheckpointManager.StartCheckpointIndex = -1;   // normal start
+        StartCoroutine(LoadAfterDelay());
+    }
+
+    // For menu buttons that skip ahead. In the button's OnClick, pick this
+    // function and type the index of the checkpoint in the CheckpointManager's
+    // Start Checkpoints list (0 = first entry).
+    public void StartAtCheckpoint(int index)
+    {
+        CheckpointManager.StartCheckpointIndex = index;
         StartCoroutine(LoadAfterDelay());
     }
     private IEnumerator LoadAfterDelay()

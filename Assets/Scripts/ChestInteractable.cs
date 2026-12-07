@@ -16,6 +16,8 @@ public class ChestInteractable : MonoBehaviour, IInteractable
     [SerializeField] private bool startLocked = true;
     [Tooltip("The message to display if the player tries to open a locked chest")]
     [SerializeField] private string lockedMessage = "It's locked. There's a keypad on it.";
+    [Tooltip("Optional: an inventory item that unlocks the chest (e.g. \"Special Key\"). Leave empty for keypad chests.")]
+    [SerializeField] private string requiredItemName = "";
 
     private bool unlocked;
     private bool searched;
@@ -33,6 +35,14 @@ public class ChestInteractable : MonoBehaviour, IInteractable
     public void Interact()
     {
         if (searched) return;
+
+        // Unlock with the required item if the player has it (the item is used up)
+        if (!unlocked && requiredItemName != "" && InventoryManager.Instance.HasItem(requiredItemName))
+        {
+            InventoryManager.Instance.RemoveItem(requiredItemName);
+            Unlock();
+        }
+
         if (!unlocked)
         {
             if (MessagePopup.Instance != null) MessagePopup.Instance.Show(lockedMessage);

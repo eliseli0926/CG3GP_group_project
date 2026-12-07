@@ -11,6 +11,7 @@
 // ============================================================================
 
 using UnityEngine;
+using UnityEngine.Events;
 
 public class ReadablePage : MonoBehaviour, IInteractable
 {
@@ -19,10 +20,36 @@ public class ReadablePage : MonoBehaviour, IInteractable
     [TextArea(5, 15)]
     [SerializeField] private string pageContents;
 
+    [Header("Riddle (optional)")]
+    [Tooltip("Leave empty for a normal page. If set, an answer box appears under the text. Not case-sensitive.")]
+    [SerializeField] private string answer = "";
+    [SerializeField] private string correctMessage = "Something clicked open...";
+    [SerializeField] private string wrongMessage = "Nothing happens. That must be wrong.";
+    [Tooltip("Runs when the right answer is given (e.g. TurnAroundScare -> Begin).")]
+    [SerializeField] private UnityEvent onSolved;
+
+    private bool solved;
+
     // Click: open the page, or close it if it's already open.
     public void Interact()
     {
         if (PageContents.Instance.IsOpen) PageContents.Instance.Hide();
-        else PageContents.Instance.Show(pageContents);
+        else PageContents.Instance.Show(pageContents, answer != "" && !solved ? this : null);
+    }
+
+    // Called by PageContents when the player submits an answer
+    public void SubmitAnswer(string guess)
+    {
+        if (guess.Trim().ToLower() == answer.Trim().ToLower())
+        {
+            solved = true;
+            PageContents.Instance.Hide();
+            MessagePopup.Instance.Show(correctMessage);
+            onSolved.Invoke();
+        }
+        else
+        {
+            MessagePopup.Instance.Show(wrongMessage);
+        }
     }
 }

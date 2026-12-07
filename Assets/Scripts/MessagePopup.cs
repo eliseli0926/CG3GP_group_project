@@ -47,10 +47,11 @@ public class MessagePopup : MonoBehaviour
         }
     }
 
-    public void Show(string message)
+    // seconds: how long to show it (leave out to use Display Seconds)
+    public void Show(string message, float seconds = -1f)
     {
         messageText.text = message;
         popupPanel.SetActive(true);
-        timeLeft = displaySeconds;
+        timeLeft = seconds > 0f ? seconds : displaySeconds;
     }
 }

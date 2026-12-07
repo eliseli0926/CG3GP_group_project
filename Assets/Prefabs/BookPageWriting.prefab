@@ -100,9 +100,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 455d892b95130b841b20c0e1aafa11d0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  pageContents: "I don\u2019t know how long I\u2019ve been here...I stopped counting
-    when the water ran out.\n\nSomething walks the halls. Don't let it see you.\n\nThey
-    are watching us. They like it when we try.\n\nDon\u2019t end up like me..."
+  pageContents: "What is greater than God, \nmore evil than the devil, \nthe poor
+    have it, \nthe rich need it, \nand if you eat it you'll die?"
+  answer: nothing
+  correctMessage: Turn around.
+  wrongMessage: WRONG ANSWER
 --- !u!65 &5660830215628990953
 BoxCollider:
   m_ObjectHideFlags: 0

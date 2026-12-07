@@ -31,7 +31,9 @@ public class InventoryUI : MonoBehaviour
 
     private void Update()
     {
-        if (Keyboard.current != null && Keyboard.current.iKey.wasPressedThisFrame)
+        // Ignore I while a page is open, so typing a riddle answer with an "i" doesn't open the inventory
+        bool pageOpen = PageContents.Instance != null && PageContents.Instance.IsOpen;
+        if (!pageOpen && Keyboard.current != null && Keyboard.current.iKey.wasPressedThisFrame)
         {
             ToggleInventory();
         }

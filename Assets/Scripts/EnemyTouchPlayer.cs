@@ -18,6 +18,9 @@ public class EnemyTouchPlayer : MonoBehaviour
     [Tooltip("Set to this enemy's Sight script.")]
     [SerializeField] private Sight sightSensor;
 
+    // Turned off by scripted scares so touching the player doesn't end the game
+    [HideInInspector] public bool canCatch = true;
+
     void Awake()
     {
         startPosition = transform.position;
@@ -28,7 +31,7 @@ public class EnemyTouchPlayer : MonoBehaviour
 
     void OnTriggerStay(Collider other)
     {
-        if (other.CompareTag("Player") && sightSensor.detectedObject != null)
+        if (canCatch && other.CompareTag("Player") && sightSensor.detectedObject != null)
             GameManager.Instance.Lose();
     }
 

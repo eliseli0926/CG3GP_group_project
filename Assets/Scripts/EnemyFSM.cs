@@ -24,13 +24,15 @@ public class EnemyFSM : MonoBehaviour
     [Header("Patrol")]
     [Tooltip("Empty objects placed along the hallways, in the order to visit them.")]
     [SerializeField] private Transform[] patrolPoints;
-    [SerializeField] private float waitAtPoint = 1f;
+    [SerializeField] private float waitAtPoint = 2.5f;
     [SerializeField] private float patrolSpeed = 2f;
     [SerializeField] private float chaseSpeed = 4f;
 
     [Header("Hearing")]
     [Tooltip("The enemy hears the player walking within this many meters, in any direction. Crouching is silent.")]
     [SerializeField] private float hearingRange = 5f;
+    [Tooltip("After the player goes quiet, the enemy keeps heading to where it last heard them for this many seconds.")]
+    [SerializeField] private float hearingMemory = 5f;
 
     [Header("Doors")]
     [Tooltip("How close (in meters) a closed door must be ahead for the enemy to stop at it.")]
@@ -39,6 +41,8 @@ public class EnemyFSM : MonoBehaviour
     private int currentPoint;
     private float waitTimer;
     private PlayerMovement player;
+    private float lastHeardTime = -Mathf.Infinity;
+    private Vector3 lastHeardPosition;
 
     void Start()
     {
@@ -53,13 +57,25 @@ public class EnemyFSM : MonoBehaviour
             && Vector3.Distance(agent.transform.position, player.transform.position) <= hearingRange;
     }
 
+    bool RemembersHearing()
+    {
+        return Time.time - lastHeardTime <= hearingMemory;
+    }
+
     bool CanSensePlayer()
     {
-        return sightSensor.detectedObject != null || HearsPlayer();
+        return sightSensor.detectedObject != null || RemembersHearing();
     }
 
     void Update()
     {
+        // Remember when and where the player was last heard
+        if (HearsPlayer())
+        {
+            lastHeardTime = Time.time;
+            lastHeardPosition = player.transform.position;
+        }
+
         if (currentState == EnemyState.Patrol) { Patrol(); }
         else { ChasePlayer(); }
     }
@@ -104,7 +120,9 @@ public class EnemyFSM : MonoBehaviour
         if (agent.isOnNavMesh)
         {
             agent.speed = chaseSpeed;
-            agent.SetDestination(player.transform.position);
+            // Follow the player if it can see them; otherwise go to where it last heard them
+            bool seesPlayer = sightSensor.detectedObject != null;
+            agent.SetDestination(seesPlayer ? player.transform.position : lastHeardPosition);
 
             // Wait at closed doors instead of walking through them
             bool blocked = ClosedDoorAhead();
@@ -149,6 +167,7 @@ public class EnemyFSM : MonoBehaviour
     {
         currentState = EnemyState.Patrol;
         currentPoint = 0;
+        lastHeardTime = -Mathf.Infinity;   // forget any noise heard before the respawn
         if (agent != null && agent.isOnNavMesh) agent.ResetPath();
         GoToCurrentPoint();
     }

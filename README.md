@@ -373,7 +373,7 @@ Ambient environment
 
 **Juice**
 
-- TODO: ADD 'JUICE'
+- Button responsiveness (color change, scaling, trembling on hover)
 
 **Game Loop**
 

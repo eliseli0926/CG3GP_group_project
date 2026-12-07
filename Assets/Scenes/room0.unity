@@ -1875,7 +1875,7 @@ RectTransform:
   m_GameObject: {fileID: 276476380}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1.4698226, y: 1.5403856, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1762374984}
@@ -1883,7 +1883,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 1.538208}
+  m_AnchoredPosition: {x: 9, y: 1}
   m_SizeDelta: {x: 648, y: 364}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &276476382
@@ -10462,7 +10462,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 4.9
+  m_fontSize: 5
   m_fontSizeBase: 10
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -10500,7 +10500,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 138.25041, y: -15.576596, z: 61.263336, w: 259.26898}
+  m_margin: {x: 137.44566, y: -10.774783, z: 56.42914, w: 254.28888}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -12967,6 +12967,13 @@ PrefabInstance:
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: -27.605
+      objectReference: {fileID: 0}
+    - target: {fileID: 6191483922078254373, guid: ef10fbbd0258fd049a8d3d4908f1e10c,
+        type: 3}
+      propertyPath: pageContents
+      value: "I don\u2019t know how long I\u2019ve been here...I stopped counting
+        when the water ran out.\n\nSomething is in the halls. DON'T LET IT SEE YOU\n\nDon\u2019t
+        end up like me...\n\nTHEY AR WATCHNG US"
       objectReference: {fileID: 0}
     - target: {fileID: 6589146357103945993, guid: ef10fbbd0258fd049a8d3d4908f1e10c,
         type: 3}

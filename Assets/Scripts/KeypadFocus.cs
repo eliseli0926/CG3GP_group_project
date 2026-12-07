@@ -50,8 +50,8 @@ namespace NavKeypad
                 return;
             }
 
-            // Exit upon pressing E
-            if (Keyboard.current.eKey.wasPressedThisFrame)
+            // Exit upon pressing E or Escape
+            if (Keyboard.current.eKey.wasPressedThisFrame || Keyboard.current.escapeKey.wasPressedThisFrame)
             {
                 ExitFocus();
                 return;

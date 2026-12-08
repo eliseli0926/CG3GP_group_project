@@ -84,12 +84,18 @@ public class TurnAroundScare : MonoBehaviour
         }
         else if (stage == Stage.Rushing)
         {
-            agent.SetDestination(player.transform.position);
+            // Run straight at the player, ignoring the NavMesh (it may not connect the doorway to the player)
+            Transform body = caretaker.transform;
+            Vector3 gap = player.transform.position - body.position;
+            gap.y = 0f;   // stay at the caretaker's own height
 
-            Vector3 gap = player.transform.position - agent.transform.position;
-            gap.y = 0f;
-            bool arrived = !agent.pathPending && agent.remainingDistance <= agent.radius + 0.5f;
-            if (gap.magnitude <= touchDistance || arrived) StartCoroutine(Ending());
+            if (gap.magnitude <= touchDistance)
+            {
+                StartCoroutine(Ending());
+                return;
+            }
+            body.position += gap.normalized * Mathf.Min(rushSpeed * Time.deltaTime, gap.magnitude);
+            body.rotation = Quaternion.LookRotation(gap);
         }
     }
 
@@ -101,8 +107,7 @@ public class TurnAroundScare : MonoBehaviour
         fsm.enabled = false;          // stop its normal patrol/chase AI
         agent.Warp(spawnPoint.position);
         agent.transform.rotation = spawnPoint.rotation;
-        agent.isStopped = false;
-        agent.speed = rushSpeed;
+        agent.enabled = false;        // the scare moves the caretaker itself from here on
         player.SetControlEnabled(false);
     }
 
@@ -110,8 +115,6 @@ public class TurnAroundScare : MonoBehaviour
     IEnumerator Ending()
     {
         stage = Stage.Done;
-        agent.isStopped = true;
-        agent.velocity = Vector3.zero;
 
         // Face the player, then move the camera to the face point
         Vector3 toPlayer = player.transform.position - agent.transform.position;

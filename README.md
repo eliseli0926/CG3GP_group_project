@@ -206,6 +206,15 @@ Based on project Part 1-2 Feedback, adding:
 
 ### Final Project Submission
 
+**Game Development**
+
+- Decide whether to implement hiding
+- Final additions - more rooms, possible gamemodes with minor changes, and/or a possible actual win condition versus the current 'you-reached-the-end' loss condition
+
+**Juice**
+
+- Add more elements of juice to make the gameplay more exciting (ex: camera shaking when the player is being chased)
+
 ## Development
 
 ### Project Checkpoint 1-2

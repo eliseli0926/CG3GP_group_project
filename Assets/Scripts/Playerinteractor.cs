@@ -75,9 +75,9 @@ public class Playerinteractor : MonoBehaviour
         ShowPrompt(prompt != null && prompt.enabled ? prompt.PromptText : "");
         SetCrosshair(target != null);
 
-         Debug.Log("Aiming at: " + hit.collider.name
-                  + " | prompt: " + (prompt != null ? prompt.PromptText : "NONE")
-                  + " | interactable: " + (hit.collider.GetComponentInParent<IInteractable>() != null));
+        //  Debug.Log("Aiming at: " + hit.collider.name
+        //           + " | prompt: " + (prompt != null ? prompt.PromptText : "NONE")
+        //           + " | interactable: " + (hit.collider.GetComponentInParent<IInteractable>() != null));
 
         // Clicked: interact with whatever we're aiming at.
         if (target != null && interactAction.action.WasPressedThisFrame())

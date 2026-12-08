@@ -172,23 +172,24 @@ Based on project Part 1-2 Feedback, adding:
 **Game development**
 
 - Carried over from Checkpoint 3-4:
-  - Sound effect for the caretaker catching the player
-  - Background audio that changes to chase music while the caretaker is chasing the player
+  - ~~Sound effect for the caretaker catching the player~~
+  - ~~Background audio that changes to chase music while the caretaker is chasing the player~~
   - Hiding in cabinets/lockers, with a hiding animation (also from the Part 3 instructor feedback)
+    - Not completed; this may be either implemented for the final version or scrapped if it feels like a player wouldn't need it to successfully/easily complete the game.
   - ~~Make the ramp look like stairs while still walking on an invisible ramp~~
 - ~~Make closed doors block the caretaker's line of sight, so it can't see the player through a closed door~~
 - ~~Add a win condition and ending: the player escapes the manor once they solve the final puzzle~~
   - Note: currently 'unwinnable', because after the final puzzle, when the player turns around, they witness the ending cutscene which ends with them being recaptured, which returns to the main menu
 - ~~Add more rooms, notes, and puzzles to complete the story~~
-- Update the main menu instructions to include all controls (crouching, inventory, keypad)
-- Playtest the full game from start to finish and adjust the caretaker's speed, view range, and hearing range so the game is tense but fair
+- ~~Update the main menu instructions to include all controls (crouching, inventory, keypad)~~
+- ~~Playtest the full game from start to finish and adjust the caretaker's speed, view range, and hearing range so the game is tense but fair~~
 
 **Performance Wizardry (Ch 18)**
 
-- Use the Unity Profiler to find the most expensive parts of the game (rendering, scripts, physics)
-- Optimize graphics: occlusion culling so rooms behind walls aren't rendered, static batching for furniture and walls, and checking the cost of the candle point lights and post-processing
-- Optimize processing: reduce work done every frame where possible (e.g. the caretaker's sight check, which currently runs physics queries every frame)
-- Optimize memory: adjust audio and texture import settings (compression, streaming long ambient tracks) and remove imported asset packs that we don't use, such as Demon Horror Creature with Weapon
+- ~~Use the Unity Profiler to find the most expensive parts of the game (rendering, scripts, physics)~~
+- ~~Optimize graphics: occlusion culling so rooms behind walls aren't rendered, static batching for furniture and walls, and checking the cost of the candle point lights and post-processing~~
+- ~~Optimize processing: reduce work done every frame where possible (e.g. the caretaker's sight check, which currently runs physics queries every frame)~~
+- ~~Optimize memory: adjust audio and texture import settings (compression, streaming long ambient tracks) and remove imported asset packs that we don't use~~
 
 **Generating and Debugging (Ch 19)**
 
@@ -202,6 +203,8 @@ Based on project Part 1-2 Feedback, adding:
 - From instructor checkpoint 3-4 feedback:
   - Have a full game loop
   - Look into the caretaker's raycast for sight. It seems like it can see through walls, which makes it extremely difficult to get out of rooms.
+
+### Final Project Submission
 
 ## Development
 
@@ -371,6 +374,18 @@ Ambient environment
 - **PlayerInteractor** now changes the crosshair's appearance while it is pointing at an interactable object.
 
 ### Project Part 4: Finishing Touches
+
+**Development**
+
+- Added additional audio for chase and loss
+- A riddle-type puzzle (view a paper and enter a word to answer) in the second room
+
+**Optimization**
+
+- Added occlusion culling, static batching for stationary objects, and LOR
+- Altered caretaker's sight script to be more efficient and run less frequently (every frame --> every 0.1s)
+- Things like candlelight seemed to not significantly affect performance
+- Removed parts of certain imported asset packs that would not be used
 
 **Juice**
 

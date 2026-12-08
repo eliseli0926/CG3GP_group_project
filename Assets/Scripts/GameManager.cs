@@ -41,7 +41,8 @@ public class GameManager : MonoBehaviour
         if (isGameOver) return;
         isGameOver = true;
 
-        // Later, animations for the enemy catching the player will be displayed before the lose panel shows up
+        Sight enemySight = FindFirstObjectByType<Sight>();
+        enemySight.StopAllSound();
 
         losePanel.SetActive(true);
         Time.timeScale = 0f;
@@ -92,6 +93,8 @@ public class GameManager : MonoBehaviour
 
     void ResetGameMode()
     {
+        Sight enemySight = FindFirstObjectByType<Sight>();
+        enemySight.silenced = false;
         losePanel.SetActive(false);
         Time.timeScale = 1f;
         Cursor.lockState = CursorLockMode.Locked;

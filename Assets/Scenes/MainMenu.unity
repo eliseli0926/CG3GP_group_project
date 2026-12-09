@@ -902,7 +902,7 @@ MonoBehaviour:
 
     space - player jump
 
-    ctrl - player crouch
+    shift - player crouch
 
     click
     - interact

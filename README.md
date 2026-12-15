@@ -193,27 +193,28 @@ Based on project Part 1-2 Feedback, adding:
 
 **Generating and Debugging (Ch 19)**
 
-- Set up Build Settings so the MainMenu scene loads first, followed by the game scene
-- Build the project as a standalone game
-- Make a Development Build to debug issues that only appear in the build, and profile the build rather than the editor
-- Test the build from start to finish and fix any bugs we find
+- ~~Set up Build Settings so the MainMenu scene loads first, followed by the game scene~~
+- ~~Build the project as a standalone game~~
+- ~~Test the build from start to finish and fix any bugs we find~~
 
 #### Additions
 
 - From instructor checkpoint 3-4 feedback:
-  - Have a full game loop
-  - Look into the caretaker's raycast for sight. It seems like it can see through walls, which makes it extremely difficult to get out of rooms.
+  - ~~Have a full game loop~~
+- ~~Look into the caretaker's raycast for sight. It seems like it can see through walls, which makes it extremely difficult to get out of rooms.~~
 
 ### Final Project Submission
 
-**Game Development**
+#### Additions
 
-- Decide whether to implement hiding
-- Final additions - more rooms, possible gamemodes with minor changes, and/or a possible actual win condition versus the current 'you-reached-the-end' loss condition
+- From instructor project part4 feedback:
+- ~~add winning screen~~
+- ~~close the door upon player respawn to prevent enemy from immediately entering the room and catching the player~~
+- ~~scale everything with screensize to make the game look normal on different platforms~~
 
 **Juice**
 
-- Add more elements of juice to make the gameplay more exciting (ex: camera shaking when the player is being chased)
+- ~~Add more elements of juice to make the gameplay more exciting (ex: camera shaking when the player is being chased)~~ (added button shaking)
 
 ## Development
 
@@ -491,6 +492,28 @@ For future iterations of the game we wish to implement:
 
 ## Member Contributions:
 **Elise Li**
-  - dafd
+  - updating README
+  - adding player movement & camera rotation
+  - added crosshair and item pickup
+  - added inventory UI
+  - added prefab & texture
+  - added simple light sources and adjusted room lighting
+  - added EnemyTouchPlayer and lose scene
+  - added enemy AI patrol
+  - added player jumping and inventory key binding
+  - added player & enemy animations
+  - added vignette when player spotted by enemy and fog
+  - added a second level with ramps connecting the two levels
+  - added sound effects for door, item pickup, and buttons
+  - added player footsteps (for normal walking) and player crouching
+  - added enemy laughter when player spotted and added enemy hearing
+  - increased enemy memory of player's last location
+  - modified main menu and added checkpoint buttons
+  - replaced ramps with staircases
+  - added book&candle binary code puzzle in the second room
+  - added the riddle in the third room
+  - added player turn around & enemy scare after solving the riddle
+  - added winning mechanism
+  - debugged and made windows, mac, and web builds and uploaded web build to customized itch.io page
   
 

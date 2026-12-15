@@ -474,3 +474,23 @@ Ambient environment
   - solve the riddle. answer: nothing
   - turn around and the caretaker jumpscares you -> game ends.
   - there isn't a way to beat the game in this current iteration.
+
+
+## Demo
+-- TODO: link to screen recording
+
+## Download
+https://eliselixiao.itch.io/get-out
+
+## Future Work
+For future iterations of the game we wish to implement:
+  - more rooms and puzzles
+  - better looking UI (inventory, menu, settings page for mouse sensitivity adjustment)
+  - hiding, climbing, moving items
+  - better sound track and 3D assets
+
+## Member Contributions:
+**Elise Li**
+  - dafd
+  
+

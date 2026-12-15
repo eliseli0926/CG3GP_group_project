@@ -46,6 +46,7 @@ public class PageContents : MonoBehaviour
         // Esc closes the page.
         if (IsOpen && Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
         {
+            GameManager.EscHandledFrame = Time.frameCount;   // this Esc is used up
             Hide();
         }
     }

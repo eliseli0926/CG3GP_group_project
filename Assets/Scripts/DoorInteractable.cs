@@ -15,6 +15,7 @@ using System.Collections;
 using System.Collections.Generic;
 using Unity.Mathematics;
 using UnityEngine;
+using UnityEngine.Events;
 
 [RequireComponent(typeof(AudioSource))]
 public class DoorInteractable : MonoBehaviour, IInteractable
@@ -44,6 +45,10 @@ public class DoorInteractable : MonoBehaviour, IInteractable
     [SerializeField] private AudioClip lockedSound;
     [Tooltip("Randomly changes the pitch a little each time so repeated sounds don't feel robotic. 0 = no change.")]
     [Range(0f, 0.3f)] [SerializeField] private float pitchVariation = 0.08f;
+
+    [Header("Events")]
+    [Tooltip("Runs once when the required item unlocks this door (e.g. GameManager -> Win for the final door).")]
+    [SerializeField] private UnityEvent onUnlocked;
 
     private AudioSource audioSource;
 
@@ -108,6 +113,7 @@ public class DoorInteractable : MonoBehaviour, IInteractable
             SetOpen(true);
             isUnlocked = true;
             PlaySound(unlockSound);
+            onUnlocked.Invoke();
             return;
         };
         PlaySound(lockedSound); 
@@ -130,6 +136,16 @@ public class DoorInteractable : MonoBehaviour, IInteractable
         PlaySound(open ? openSound : closeSound);
         if (swingRoutine != null) StopCoroutine(swingRoutine);
         swingRoutine = StartCoroutine(SwingTo(open ? openRotation : closedRotation));
+    }
+
+    // Snaps the door shut with no sound (used when respawning at a checkpoint).
+    // An unlocked door stays unlocked.
+    public void CloseInstantly()
+    {
+        if (swingRoutine != null) StopCoroutine(swingRoutine);
+        swingRoutine = null;
+        isOpen = false;
+        transform.localRotation = closedRotation;
     }
 
     // Door animation

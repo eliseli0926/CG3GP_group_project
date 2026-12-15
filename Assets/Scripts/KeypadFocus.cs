@@ -53,6 +53,8 @@ namespace NavKeypad
             // Exit upon pressing E or Escape
             if (Keyboard.current.eKey.wasPressedThisFrame || Keyboard.current.escapeKey.wasPressedThisFrame)
             {
+                GameManager.EscHandledFrame = Time.frameCount;   // this Esc is used up
+
                 ExitFocus();
                 return;
             }

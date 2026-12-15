@@ -78,7 +78,10 @@ public class TurnAroundScare : MonoBehaviour
 
     void Update()
     {
-        if (stage == Stage.Armed && Vector3.Angle(startForward, Flat(cam.forward)) > turnAngle)
+        // Once the game is won (or lost), turning around no longer triggers the scare
+        if (stage == Stage.Armed && GameManager.Instance != null && GameManager.Instance.IsGameOver) return;
+
+        if (stage == Stage.Armed &&Vector3.Angle(startForward, Flat(cam.forward)) > turnAngle)
         {
             Spawn();
         }

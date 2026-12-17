@@ -383,6 +383,14 @@ Ambient environment
 - **ChestInteractable** is a chest that can be searched once unlocked. If it is still locked, it shows a popup message. Once unlocked, searching it reveals its contents.
 - **PlayerInteractor** now changes the crosshair's appearance while it is pointing at an interactable object.
 
+**Demonstration**
+
+[Ambient sound, movement sound, interaction sounds, crosshair fills in on pointing at an interactable](https://github.com/user-attachments/assets/e131ca64-bb22-4fdf-ae24-7e7f23351c91)
+
+[Door sound effects, no movement sound when crouching, enemy detection on hearing uncrouched movement, caretaker laughter](https://github.com/user-attachments/assets/56e83878-e794-43d0-bef7-02245f936e11)
+
+[Using the keypad and clicking on the unlocked chest to get a key](https://github.com/user-attachments/assets/3e05f00f-ca1d-4a83-b2e9-c93d0c2f8b8b)
+
 ### Project Part 4: Finishing Touches
 
 **Development**
@@ -412,11 +420,27 @@ Ambient environment
   - After obtaining the special key from the locked chest, walk down the staircases into the third room located on the level below. Unlock the chest with the special key. A parchment with a riddle on it is revealed. Solve the riddle.
   - game ends
 
+**Demonstration**
+
+<img width="525" height="294" alt="Screenshot 2026-12-17 090804" src="https://github.com/user-attachments/assets/b43f6098-5b15-403a-b566-c330f018d61a" />Main menu
+
+<img width="526" height="293" alt="Screenshot 2026-12-17 100011" src="https://github.com/user-attachments/assets/abc75728-8db3-4414-a59c-e2bf4d25771e" />Loss screen
+
+<img width="522" height="295" alt="Screenshot 2026-12-17 100153" src="https://github.com/user-attachments/assets/f3a768ab-6549-44ba-a773-0ab9fbd0a282" />Binary puzzle code
+
+[Final puzzle, special loss](https://github.com/user-attachments/assets/ee6308f4-3dd9-458d-83a8-fa57c07459e7)
+
+[UI button shaking](https://github.com/user-attachments/assets/ade31f4d-f04a-41b5-90b9-ceeec6c6844d)
+
 ### Final Project Submission
 
 - Added a winning state
 - Closed doors on checkpoint restart, so the caretaker does not immediately enter the room the player starts in after respawn
 - Fixed the sizing of readable pages
+
+**Demonstration**
+
+[Win if you use the key without turning too far](https://github.com/user-attachments/assets/9a586ba6-76d6-42e5-8781-32393b12a324)
 
 - **Assets Used**
 
@@ -484,7 +508,7 @@ Ambient environment
 
 ## Demo
 
--- TODO: link to screen recording
+Demo[https://youtu.be/on8QAa8eDBA]
 
 ## Download
 

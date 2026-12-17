@@ -412,6 +412,12 @@ Ambient environment
   - After obtaining the special key from the locked chest, walk down the staircases into the third room located on the level below. Unlock the chest with the special key. A parchment with a riddle on it is revealed. Solve the riddle.
   - game ends
 
+### Final Project Submission
+
+- Added a winning state
+- Closed doors on checkpoint restart, so the caretaker does not immediately enter the room the player starts in after respawn
+- Fixed the sizing of readable pages
+
 - **Assets Used**
 
 - [Dark Fantasy Kit [Lite]](https://assetstore.unity.com/packages/3d/environments/fantasy/dark-fantasy-kit-lite-127925): building and furniture models and textures
@@ -474,46 +480,71 @@ Ambient environment
   - unlock the box on the table with the special key obtained from the previous room.
   - solve the riddle. answer: nothing
   - turn around and the caretaker jumpscares you -> game ends.
-  - there isn't a way to beat the game in this current iteration.
-
+  - otherwise, pick up the key, and approach the final door from the hallway without turning around too far. Open the door -> game win.
 
 ## Demo
+
 -- TODO: link to screen recording
 
 ## Download
+
 https://eliselixiao.itch.io/get-out
 
 ## Future Work
+
 For future iterations of the game we wish to implement:
-  - more rooms and puzzles
-  - better looking UI (inventory, menu, settings page for mouse sensitivity adjustment)
-  - hiding, climbing, moving items
-  - better sound track and 3D assets
+
+- more rooms and puzzles
+- better looking UI (inventory, menu, settings page for mouse sensitivity adjustment)
+- hiding, climbing, moving items
+- better sound track and 3D assets
 
 ## Member Contributions:
-**Elise Li**
-  - updating README
-  - adding player movement & camera rotation
-  - added crosshair and item pickup
-  - added inventory UI
-  - added prefab & texture
-  - added simple light sources and adjusted room lighting
-  - added EnemyTouchPlayer and lose scene
-  - added enemy AI patrol
-  - added player jumping and inventory key binding
-  - added player & enemy animations
-  - added vignette when player spotted by enemy and fog
-  - added a second level with ramps connecting the two levels
-  - added sound effects for door, item pickup, and buttons
-  - added player footsteps (for normal walking) and player crouching
-  - added enemy laughter when player spotted and added enemy hearing
-  - increased enemy memory of player's last location
-  - modified main menu and added checkpoint buttons
-  - replaced ramps with staircases
-  - added book&candle binary code puzzle in the second room
-  - added the riddle in the third room
-  - added player turn around & enemy scare after solving the riddle
-  - added winning mechanism
-  - debugged and made windows, mac, and web builds and uploaded web build to customized itch.io page
-  
 
+**Elise Li**
+
+- updating README
+- adding player movement & camera rotation
+- added crosshair and item pickup
+- added inventory UI
+- added prefab & texture
+- added simple light sources and adjusted room lighting
+- added EnemyTouchPlayer and lose scene
+- added enemy AI patrol
+- added player jumping and inventory key binding
+- added player & enemy animations
+- added vignette when player spotted by enemy and fog
+- added a second level with ramps connecting the two levels
+- added sound effects for door, item pickup, and buttons
+- added player footsteps (for normal walking) and player crouching
+- added enemy laughter when player spotted and added enemy hearing
+- increased enemy memory of player's last location
+- modified main menu and added checkpoint buttons
+- replaced ramps with staircases
+- added book&candle binary code puzzle in the second room
+- added the riddle in the third room
+- added player turn around & enemy scare after solving the riddle
+- added winning mechanism
+- debugged and made windows, mac, and web builds and uploaded web build to customized itch.io page
+
+**Sophia Cho**
+
+- updating README
+- basic WASD movement
+- added door interactions (open, close, unlock) with and without keys
+- created the first two rooms and basic primitive prefabs that were later textured (door, key, armchair) or replaced with assets (npc, player, enemy)
+- added the popup message upon interacting with something that needs another object
+- basic enemy-chase-player AI on sight
+- room checkpoints so player respawns in the last room they were in
+- candle lighting with flicker
+- added focus on keypad upon click, and keypad and locked-chest interaction
+- added button-shake in the UI
+- added UI appearance with Bloodlines - Dark UI package for main menu, loss screen, etc.
+- animated door opening/closing
+- added dust particles
+- added back to main menu button
+- UI crosshair change on pointing at interactable
+- UI scales with screen size
+- ambient audio
+- handled optimization with culling and LOR
+- optimized caretaker enemy's sight checking to be every 0.1s instead of every frame

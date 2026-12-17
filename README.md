@@ -37,13 +37,13 @@ Little Nightmares is a horror puzzle game played in a 2.5D fixed camera side scr
 ## Gameplay
 
 - **Camera:** Third person, dynamic. The camera follows behind the player and the player rotates it around the character with the mouse.
-- **Movement:** Simple directional movement (WASD) and jumping (Space). We might also add crouching and climbing.
+- **Movement:** Simple directional movement (WASD), jumping (Space), and crouching (shift).
 - **Core puzzle mechanic** The player picks up an item and uses it on a matching object in the world:
-  - key → locked door
-  - fuse → fuse box (turns on the lights / powers an elevator)
-  - torn page → diary (reveals a code or symbol needed elsewhere)
+  - picks up an item and uses it on a matching object in the world (e.g. key → locked door)
+  - put in the correct password for a keypad
+  - solve a riddle
 - **Story progression:** The player finds notes from previous guests that explain the house and hint at puzzle solutions.
-- **Enemy:** The caretaker uses simple AI for now. It walks a predetermined path between waypoints, and if the player gets close enough it chases them in a straight line. Being caught sends the player back to the last checkpoint.
+- **Enemy:** The caretaker uses simple AI. It walks a predetermined path between waypoints, and if the player gets close enough it chases them in a straight line. Being caught sends the player back to the last checkpoint.
 - **Checkpoints:** The game saves a checkpoint each time the player enters a new room, so getting caught does not restart the whole game.
 
 ## Development Plan

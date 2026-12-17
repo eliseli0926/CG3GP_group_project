@@ -4,6 +4,7 @@
 // Handles loss conditions for respawning the player and resetting positions
 // ============================================================================
 
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
@@ -19,6 +20,8 @@ public class GameManager : MonoBehaviour
     public GameObject winPanel;
     public GameObject player;
     public Transform playerSpawnPoint;
+    [Tooltip("Seconds the win panel stays up before returning to the main menu")]
+    [SerializeField] private float winReturnSeconds = 5f;
 
     [Tooltip("Exact name of the main menu scene (as it appears in the Project window, without .unity).")]
     [SerializeField] private string mainMenuName = "MainMenu";
@@ -58,6 +61,15 @@ public class GameManager : MonoBehaviour
         Time.timeScale = 0f;
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
+
+        if (winReturnSeconds > 0f) StartCoroutine(ReturnToMenuAfterWin());
+    }
+
+    // Wait in real time, because time is frozen during the win panel
+    IEnumerator ReturnToMenuAfterWin()
+    {
+        yield return new WaitForSecondsRealtime(winReturnSeconds);
+        BackToMainMenu();
     }
 
     // Esc frees the mouse cursor (builds and web don't do this on their own).
